@@ -328,6 +328,25 @@ class TestFlaskBase(unittest.TestCase):
                 "http://localhost/page", response.headers.get("Location")
             )
 
+            response = client.get("/page/?a=1")
+            self.assertEqual(302, response.status_code)
+            self.assertEqual(
+                "http://localhost/page?a=1", response.headers.get("Location")
+            )
+
+    def test_clear_trailing_slash_explicitly_temporary(self):
+        app = create_test_app(permanent_trailing_slash=False)
+
+        with app.test_client() as client:
+            response = client.get("/page")
+            self.assertEqual(200, response.status_code)
+
+            response = client.get("/page/")
+            self.assertEqual(302, response.status_code)
+            self.assertEqual(
+                "http://localhost/page", response.headers.get("Location")
+            )
+
     def test_clear_trailing_slash_permanent(self):
         app = create_test_app(permanent_trailing_slash=True)
 
