@@ -4,7 +4,6 @@ from typing import List, TYPE_CHECKING
 
 from flask import Flask, g, request
 
-
 # If environment variable OTEL_SERVICE_NAME is available then we import
 # Anyway the monkey patching done by opentelemetry should be done much before
 # Ideally in the post_fork() method from gunicorn:
