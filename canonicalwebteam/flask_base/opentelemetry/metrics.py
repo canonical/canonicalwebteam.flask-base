@@ -7,7 +7,6 @@ from typing import Dict
 
 from flask import Flask, g, request
 
-
 logger = logging.getLogger(__name__)
 
 

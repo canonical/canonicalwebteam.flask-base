@@ -142,7 +142,14 @@ This will lead to e.g. `http://localhost/favicon.ico` returning a `302` redirect
 
 ### Clear trailing slashes
 
-Automatically clears all trailing slashes from all routes.
+Automatically clears all trailing slashes from all routes, with a `302` redirect by default.
+
+Pass `permanent_trailing_slash=True` to `FlaskBase` to answer with a permanent `301` redirect instead.
+Prefer this when the slash-less URL is the canonical one, so search engines consolidate signals on it.
+
+```python
+app = FlaskBase(__name__, "example.com", permanent_trailing_slash=True)
+```
 
 ### Jinja2 helpers
 

@@ -40,10 +40,13 @@ def base_context():
     return dict(now=now, versioned_static=versioned_static)
 
 
-def clear_trailing_slash():
+def clear_trailing_slash(permanent=False):
     """
     Remove trailing slashes from all routes
     We like our URLs without slashes
+
+    By default the redirect is temporary (302). Pass permanent=True
+    to answer with a permanent redirect (301) instead.
     """
 
     parsed_url = urlparse(unquote(request.url))
@@ -52,4 +55,4 @@ def clear_trailing_slash():
     if path != "/" and path.endswith("/"):
         new_uri = urlunparse(parsed_url._replace(path=path[:-1]))
 
-        return redirect(new_uri)
+        return redirect(new_uri, code=301 if permanent else 302)

@@ -5,13 +5,14 @@ import flask
 from canonicalwebteam.flask_base.app import FlaskBase
 
 
-def create_test_app():
+def create_test_app(**kwargs):
     app = FlaskBase(
         __name__,
         "test_app",
         template_folder="../templates",
         template_404="404.html",
         template_500="500.html",
+        **kwargs,
     )
 
     @app.route("/")

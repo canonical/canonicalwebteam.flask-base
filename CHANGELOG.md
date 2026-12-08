@@ -1,3 +1,11 @@
+# 3.2.0 (2026-12-08)
+
+Add an opt-in `permanent_trailing_slash` argument to `FlaskBase`. When `True`, URLs with a trailing slash are redirected to the slash-less URL with a `301` instead of a `302`.
+
+## Upgrade notes
+
+The default is unchanged (`302`), so no action is needed. Pass `permanent_trailing_slash=True` if the slash-less URL is the canonical one for your site.
+
 # 3.1.2 (2026-03-06)
 
 Do not serve cached response from `/_cookies` endpoints. This is required for cross-domain cookies to function correctly.
