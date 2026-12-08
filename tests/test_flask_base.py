@@ -328,6 +328,22 @@ class TestFlaskBase(unittest.TestCase):
                 "http://localhost/page", response.headers.get("Location")
             )
 
+    def test_clear_trailing_slash_permanent(self):
+        app = create_test_app(permanent_trailing_slash=True)
+
+        with app.test_client() as client:
+            response = client.get("/")
+            self.assertEqual(200, response.status_code)
+
+            response = client.get("/page")
+            self.assertEqual(200, response.status_code)
+
+            response = client.get("/page/?a=1")
+            self.assertEqual(301, response.status_code)
+            self.assertEqual(
+                "http://localhost/page?a=1", response.headers.get("Location")
+            )
+
     def test_static_files(self):
         flask_app = create_test_app()
         flask_app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 31536000  # 1 year

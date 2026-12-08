@@ -2,6 +2,7 @@
 import hashlib
 import os
 import logging
+from functools import partial, update_wrapper
 
 # Packages
 import flask
@@ -237,6 +238,7 @@ class FlaskBase(flask.Flask):
         handler=None,
         untraced_routes=["/_status"],
         *args,
+        permanent_trailing_slash=False,
         **kwargs,
     ):
         super().__init__(name, *args, **kwargs)
@@ -264,7 +266,14 @@ class FlaskBase(flask.Flask):
 
         self.wsgi_app = ProxyFix(self.wsgi_app)
 
-        self.before_request(clear_trailing_slash)
+        self.before_request(
+            update_wrapper(
+                partial(
+                    clear_trailing_slash, permanent=permanent_trailing_slash
+                ),
+                clear_trailing_slash,
+            )
+        )
         self.before_request(
             prepare_redirects(
                 path=os.path.join(self.root_path, "..", "redirects.yaml")
